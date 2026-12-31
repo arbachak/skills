@@ -1,12 +1,10 @@
 # Agent skills for writing and coding
 
-Add a skill to your project once so you don’t have to repeat the same instructions in every prompt. Each skill is a folder of instructions and examples in the [Agent Skills](https://agentskills.io/specification) format.
-
 ## [Typography](skills/typography/SKILL.md)
 
-In a price like `1 490 ₽`, `typography` makes both spaces nonbreaking so the amount and currency stay together on narrow screens.
+This [agent skill](https://agentskills.io/specification) formats UI text and web content in [39 languages](skills/typography/SKILL.md#languages). It works with HTML, React (JSX and TSX), Markdown, and translation files.
 
-The skill also formats quotation marks, dashes, and numbers. It supports [39 languages](skills/typography/SKILL.md#languages) and identifies the language of each passage.
+It adjusts quotation marks, dashes, and numbers to match the language of each passage. Nonbreaking spaces keep prices like `1 490 ₽` on one line.
 
 ### Quick install
 
