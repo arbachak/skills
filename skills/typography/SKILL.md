@@ -84,7 +84,7 @@ For example, `В парке. Read the "Guide" first.` → `В парке. Read 
 ### Editing boundaries
 
 - Preserve addresses, paths, brand spelling, identifiers, product codes, version numbers, and commands. If a symbol’s role is unclear, leave it unchanged and flag the ambiguity. For example, `12-04` could be an order number.
-- In Markdown and MDX, preserve link destinations, list syntax, indentation, and significant trailing spaces. Skip inline code, code blocks, and metadata fields.
+- In Markdown and MDX, preserve link destinations, list syntax, indentation, and significant trailing spaces. Skip inline code, code blocks, and metadata fields. When heading IDs are generated from text, preserve each heading’s existing ID.
 - When editing the visible text of a reference link, keep its original label and definition. For shortcut and collapsed links, make the label explicit if the text changes. Given `[the "Guide"]: /guide`, change `[the "Guide"]` or `[the "Guide"][]` to `[the “Guide”][the "Guide"]`. Verify that the link still points to the same destination.
 - In HTML, JSX, and TSX, preserve tag structure, classes, and technical attributes. Skip the contents of `pre`, `code`, `script`, `style`, `samp`, and `var`.
 - Do not run a global replacement across the file. Preserve code logic, formulas, and the quotes that delimit strings and attribute values.
