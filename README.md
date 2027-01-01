@@ -2,9 +2,9 @@
 
 ## [Typography](skills/typography/SKILL.md)
 
-This [agent skill](https://agentskills.io/specification) formats UI text and web content in [39 languages](skills/typography/SKILL.md#languages). It works with HTML, React (JSX and TSX), Markdown, and translation files.
+This [agent skill](https://agentskills.io/specification) formats UI text and web content in [39 languages](skills/typography/SKILL.md#languages). It works with HTML, React (JSX and TSX), Markdown, and JSON translation files.
 
-It adjusts quotation marks, dashes, and numbers to match the language of each passage. Nonbreaking spaces keep prices like `1 490 ₽` on one line.
+For multilingual typography, the skill chooses smart quotes, dashes, and number formats based on the language of each passage. Nonbreaking spaces keep prices like `RUB 1,490` on one line.
 
 ### Quick install
 
@@ -28,39 +28,39 @@ Before updating, compare the two versions to protect your local edits. Record th
 
 ### [UI text](skills/typography/SKILL.md#ui-text)
 
-The skill formats text people see on a page or hear through a screen reader. This includes button labels in JSX, messages in translation files, and articles published from Markdown.
+The skill formats button text in JSX, screen reader labels, messages in translation files, and articles published from Markdown.
 
 By default, it only edits text you add or change. It leaves variable names, translation keys, comments, and logs intact.
 
-An agent can select `typography` automatically for a UI task. This Russian example asks for a price and an “Add to cart” button on a product card.
+An agent can select `typography` automatically when you ask it to write or edit UI text.
 
-> Добавь в карточку товара цену 2 490 ₽ и кнопку «В корзину».
+> Add a price of RUB 2,490 and an “Add to cart” button to the product card.
 
 For plain text, README files, and technical documentation, ask explicitly for a typography check or edit. Here’s a review-only example.
 
-> `$typography Проверь типографику в README.md без изменения файла.`
+> `$typography Review the typography in README.md without changing the file.`
 
-### Example in Russian
+### Nonbreaking spaces in HTML and React
 
 **Before**
 
 ```text
-Доставка в город - 1 490 ₽.
+Local delivery - RUB 1,490.
 ```
 
 **After (HTML)**
 
 ```html
-Доставка в&nbsp;город&nbsp;&mdash; 1&nbsp;490&nbsp;₽.
+Local delivery &mdash; RUB&nbsp;1,490.
 ```
 
 `&nbsp;` represents a nonbreaking space and `&mdash;` represents an em dash.
 
 **On the page**
 
-> Доставка в город — 1 490 ₽.
+> Local delivery — RUB 1,490.
 
-The preposition «в» stays on the same line as «город».
+The nonbreaking space keeps RUB and 1,490 on the same line.
 
 <details>
 <summary>The same sentence in HTML, JSX, TSX, JavaScript, and TypeScript</summary>
@@ -68,28 +68,28 @@ The preposition «в» stays on the same line as «город».
 #### HTML
 
 ```html
-<p>Доставка в&nbsp;город&nbsp;&mdash; 1&nbsp;490&nbsp;₽.</p>
+<p>Local delivery &mdash; RUB&nbsp;1,490.</p>
 ```
 
 #### JSX
 
 ```jsx
-const delivery = <p>Доставка в&nbsp;город&nbsp;&mdash; 1&nbsp;490&nbsp;₽.</p>;
+const delivery = <p>Local delivery &mdash; RUB&nbsp;1,490.</p>;
 ```
 
 #### TSX
 
 ```tsx
-const delivery = <p>Доставка в&nbsp;город&nbsp;&mdash; 1&nbsp;490&nbsp;₽.</p>;
+const delivery = <p>Local delivery &mdash; RUB&nbsp;1,490.</p>;
 ```
 
 #### String constants in JavaScript and TypeScript
 
 ```ts
-const text = 'Доставка в\u00A0город\u00A0— 1\u00A0490\u00A0₽.';
+const text = 'Local delivery — RUB\u00A01,490.';
 ```
 
-In a string, you can write a nonbreaking space as `\u00A0`. If you write `&nbsp;` in the string, React displays all six characters literally.
+Use `&nbsp;` in HTML and JSX text. In JavaScript, TypeScript, and JSON strings, use `\u00A0`. If you pass `&nbsp;` to React in a string, it displays all six characters literally.
 
 </details>
 
